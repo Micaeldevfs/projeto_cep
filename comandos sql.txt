@@ -1,0 +1,40 @@
+CREATE SCHEMA `projeto_cep` ;
+
+USE projeto_cep;
+
+CREATE TABLE usuarios (
+	id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    senha VARCHAR (255)  NOT NULL,
+    data_criacao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE enderecos (
+	id INT AUTO_INCREMENT PRIMARY KEY,
+    cep VARCHAR(9) NOT NULL,
+    logradouro VARCHAR(255) NOT NULL,
+    bairro VARCHAR(100) NOT NULL,
+    cidade VARCHAR(100) NOT NULL,
+    uf VARCHAR (2) NOT NULL,
+    usuario_id INT NOT NULL,
+    CONSTRAINT fk_enderecos_usuarios
+    FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
+    ON DELETE CASCADE
+);
+
+SELECT `usuarios`.`id`,
+    `usuarios`.`nome`,
+    `usuarios`.`email`,
+    `usuarios`.`senha`,
+    `usuarios`.`data_criacao`
+FROM `projeto_cep`.`usuarios`;
+
+SELECT `enderecos`.`id`,
+    `enderecos`.`cep`,
+    `enderecos`.`logradouro`,
+    `enderecos`.`bairro`,
+    `enderecos`.`cidade`,
+    `enderecos`.`uf`,
+    `enderecos`.`usuario_id`
+FROM `projeto_cep`.`enderecos`;
